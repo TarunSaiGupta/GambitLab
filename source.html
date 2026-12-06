@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GambitLab Source Code</title>
+<style>
+    :root { color-scheme: dark; font: 16px system-ui, sans-serif; background: #090d16; color: #eef4fa; }
+    body { max-width: 1100px; margin: auto; padding: 24px; }
+    h1 { margin: 0 0 16px; font-size: 1.8rem; }
+    header, .controls { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+    header { justify-content: space-between; }
+    a { color: #5ce5ae; }
+    label, #status { color: #a2afc1; }
+    select, button { padding: 7px 10px; border: 1px solid #364960; border-radius: 7px; background: #151e2c; color: inherit; }
+    pre { margin: 12px 0 0; padding: 16px; overflow: auto; max-height: 72vh; border: 1px solid #253245; border-radius: 8px; background: #101724; line-height: 1.5; }
+    :focus-visible { outline: 2px solid #5ce5ae; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<header><h1>GambitLab Source Code</h1><a href="./">Play GambitLab</a></header>
+<div class="controls">
+    <label for="files">Source file</label>
+    <select id="files">
+        <option value="index.html">index.html — UI and gameplay</option>
+        <option value="bots.js">bots.js — Bot names and comments</option>
+        <option value="rating.js">rating.js — Player Elo</option>
+        <option value="profile.js">profile.js — Local player profile</option>
+        <option value="studio.js">studio.js — Theme Studio</option>
+        <option value="review.js">review.js — Game Review dashboard</option>
+        <option value="review-worker.js">review-worker.js — Ply analysis</option>
+        <option value="evaluation.js">evaluation.js — Chess evaluation</option>
+        <option value="arena.css">arena.css — Game layout</option>
+        <option value="studio.css">studio.css — Themes and home page</option>
+        <option value="review.css">review.css — Review layout</option>
+        <option value="utilities.css">utilities.css — CSS utilities</option>
+        <option value="chess.min.js">chess.min.js — Chess rules library</option>
+    </select>
+    <a id="download" download href="index.html">Download file</a>
+    <span id="status" role="status"></span>
+</div>
+<pre tabindex="0" aria-label="Source code"><code id="source"></code></pre>
+<script>
+    const files = document.getElementById("files");
+    const source = document.getElementById("source");
+    const status = document.getElementById("status");
+    const download = document.getElementById("download");
+
+    async function showSource() {
+        const file = files.value;
+        const panel = source.parentElement;
+        download.href = file;
+        source.textContent = "";
+        status.textContent = "Loading…";
+        try {
+            const response = await fetch(file, { cache: "no-cache" });
+            if (!response.ok) throw new Error("Source unavailable");
+            const code = await response.text();
+            if (files.value !== file) return;
+            source.textContent = code;
+            panel.scrollTo(0, 0);
+            status.textContent = `${code.trimEnd().split("\n").length} lines`;
+        } catch {
+            if (files.value === file) status.textContent = "Could not load this file.";
+        }
+    }
+
+    files.addEventListener("change", showSource);
+    showSource();
+</script>
+</body>
+</html>
