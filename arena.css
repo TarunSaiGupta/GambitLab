@@ -1,0 +1,141 @@
+:root {
+    color-scheme: dark;
+    --surface: #1b201d;
+    --edge: #353d35;
+    --muted: #abb5a7;
+    --accent: #d5eb9d;
+    --light-square: #e7ddbd;
+    --dark-square: #788959;
+}
+
+body {
+    background: radial-gradient(ellipse at 35% 0%, #252e23, transparent 55%), #141815;
+    color: #f2f2e8;
+}
+
+.arena-header {
+    background: #171b18;
+    border-bottom: 1px solid var(--edge);
+}
+
+.arena-header-inner {
+    max-width: 1056px;
+    min-height: 72px;
+    margin: auto;
+    padding: 12px 24px;
+}
+
+.arena-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #232c1b;
+    font-size: 29px;
+    line-height: 1;
+}
+
+.arena-title, .board-heading {
+    font-family: Georgia, serif;
+    font-weight: 700;
+}
+
+.arena-title {
+    font-size: 25px;
+    letter-spacing: -.035em;
+}
+
+.arena-shell {
+    max-width: 1056px;
+    margin: auto;
+    padding: 24px;
+}
+
+.arena-layout {
+    display: grid;
+    grid-template-columns: minmax(0, clamp(430px, 100svh - 255px, 600px)) minmax(275px, 376px);
+    justify-content: center;
+    align-items: start;
+    gap: 28px;
+}
+
+.board-heading {
+    font-size: 29px;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+}
+
+.board-frame {
+    padding: 5px;
+    background: #292f26;
+    border: 1px solid #424a3b;
+    border-radius: 13px;
+    box-shadow: 0 16px 36px #0004;
+    container-type: inline-size;
+}
+
+.board { border-radius: 8px; }
+.piece { font-size: 9.9cqw; }
+.white-piece { color: #fff9e7; -webkit-text-stroke-color: #514831; }
+.black-piece { color: #262a22; -webkit-text-stroke-color: #141811; }
+.light .coordinate { color: #525f3e; }
+.dark .coordinate { color: #fff7dd; }
+.square.last-move { background: #b3c36e; }
+.square.selected { background: #d6dd8d; box-shadow: inset 0 0 0 3px #667747; }
+.square:focus-visible { outline-color: #f7ffe1; }
+
+.panel, .player-bar {
+    background: var(--surface);
+    border-color: var(--edge);
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.player-bar { min-height: 58px; padding: 8px 10px; }
+.player-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: #30392e;
+    font-size: 25px;
+}
+.captured:empty { display: none; }
+
+.clock {
+    min-width: 88px;
+    padding: 8px 10px;
+    background: #121613;
+    color: var(--muted);
+    font-size: 24px;
+}
+.clock.active { background: var(--accent); border-color: var(--accent); color: #20281a; }
+.clock.low-time { color: #ee796e; }
+
+.btn, .control {
+    color: #eff3e9;
+    background: #272e26;
+    border-color: #414b3d;
+}
+.control { background: #151a16; }
+.control:focus, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:hover, .promotion-piece:hover { background: #364133; }
+.primary-btn { background: var(--accent); border-color: var(--accent); color: #21291b; }
+.primary-btn:hover { background: #e4f4b9; }
+
+.arena-shell .text-slate-400, .arena-shell .text-slate-500 { color: var(--muted); }
+.arena-shell .text-sky-400 { color: var(--accent); }
+.arena-shell .border-slate-700 { border-color: var(--edge); }
+.history-head { background: #151a16; }
+#moveHistory > .text-center { padding-block: 34px; }
+.history-container { height: 133px; scrollbar-color: #515d4b #171c18; }
+.history-row:hover { background: #30392e; }
+.history-row.latest { background: #d5eb9d1a; }
+.thinking-dot { background: var(--accent); }
+
+@media (max-width: 740px) {
+    .arena-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .arena-shell { max-width: 610px; padding: 16px; }
+    .arena-header-inner { padding-inline: 16px; }
+}
